@@ -4,7 +4,7 @@ Sa ei pea seda kõike korraga täitma. **Sa ei peagi seda üksinda täitma** —
 
 Siin on teemad. Iga teema juures on kirjas, mida sa võiksid AI-le anda: linke, faile, kuvatõmmiseid — või lihtsalt räägi ja lase AI-l kirjutada.
 
-**Alusta kahest esimesest.** Edasi otsusta ise, sinu tempo — kas kõik korraga ühel pärastlõunal või iga päev natuke. Tegelikult täitub ülejäänu nädala jooksul niikuinii, töö käigus.
+**Alusta neljast asjast:** su eesmärk (1), su kliendid (2), kuidas su ettevõte täna töötab, ehk tööriistad ja kus mis info on (5, „Ja kust info sinuni jõuab”), ja milline korduv töö sa tahaksid esimesena AI-le anda (`03-protsessid/mis-kordub.md`). Kui midagi neist on sul juba kuskil kirjas, anna see fail või link. Edasi otsusta ise, sinu tempo — kas kõik korraga ühel pärastlõunal või iga päev natuke. Tegelikult täitub ülejäänu nädala jooksul niikuinii, töö käigus.
 
 ---
 
@@ -21,6 +21,8 @@ Kus sa tahad olla aasta pärast ja mis on selle kuu eesmärk. Ja su numbrid prae
 ## 2. Sinu ideaalne klient
 
 → `02-pakkumine/ideaalklient.md`
+
+Kui sul on üks selge ideaalklient, kirjelda teda. Kui sul on mitu kliendisegmenti, kirjelda segmente, ja kui neid on palju, alusta kahest kõige olulisemast.
 
 Kirjelda kliente, kes toovad sulle kõige rohkem rõõmu ja ka kõige rohkem raha. Ja — sama tähtis — neid, kellega sa enam töötada ei taha.
 
@@ -60,7 +62,7 @@ Mis juhtub, kui klient ütleb jah — samm-sammult, kuni töö on tehtud. Ja mis
 
 ### Ja kust info sinuni jõuab
 
-Sama küsimuse teine pool, ja seda ei küsi endalt keegi. **Kus su ettevõtte kohta info üldse tekib?**
+Sama küsimuse teine pool, ja seda ei küsi endalt keegi. **Milliseid tööriistu sa kasutad ja kus su ettevõtte kohta info üldse tekib?**
 
 Kõned ja koosolekud. E-kiri. LinkedIni sõnumid. Messenger. Arved. Kliendihaldustarkvara. Märkmed telefonis.
 
