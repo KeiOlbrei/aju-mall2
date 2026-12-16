@@ -1,6 +1,6 @@
 ---
 name: dashboardi-loomine
-description: Tee või uuenda dashboardi või muud lehte, mis näitab andmeid (artifact, töölaud, ülevaade, jälgimisleht, tabel lehena). Kasuta alati, kui kasutaja ütleb „tee dashboard”, „tee leht, mis näitab …”, „tee ülevaade …”, „uuenda dashboardi”, „uuenda lehte”, „jälgi … seisu”, või kui sa ise hakkad tegema artifacti, kus on päris andmed. Kõigepealt tuleb ajju skill, siis leht. Claude'i serverisse andmebaasi ei tehta; kui midagi on vaja meeles pidada, läheb see kasutaja enda dokumendihoidlasse (Google Drive, OneDrive vms). English: build or update a dashboard or data page.
+description: Tee või uuenda dashboardi või muud lehte, mis näitab andmeid (artifact, töölaud, ülevaade, jälgimisleht, tabel lehena). Kasuta alati, kui kasutaja ütleb „tee dashboard”, „tee leht, mis näitab …”, „tee ülevaade …”, „uuenda dashboardi”, „uuenda lehte”, „jälgi … seisu”, või kui sa ise hakkad tegema artifacti, kus on päris andmed. Kõigepealt tehakse leht valmis ja parandatakse seni, kuni see meeldib; siis kirjutatakse ajju skill, mille järgi leht edaspidi uueneb. Claude'i serverisse andmebaasi ei tehta; kui midagi on vaja meeles pidada, läheb see kasutaja enda dokumendihoidlasse (Google Drive, OneDrive vms). English: build or update a dashboard or data page.
 ---
 
 # Dashboardi loomise skill
@@ -12,10 +12,10 @@ iga hommik.
 
 ## Kolm reeglit
 
-1. **Kõigepealt skill, siis leht.** Enne kui teed lehe, kirjuta ajju skill
-   `skillid/<lehe-nimi>/SKILL.md`. Seal on kirjas, kust info tuleb ja kuidas leht tekib. Leht
-   on skilli väljund, mitte omaette asi. Kui skilli pole, ei tea järgmine vestlus, teine AI ega
-   hommikune automaatika, kuidas lehte uuendada.
+1. **Kõigepealt leht valmis, siis skill.** Tee leht, näita seda kasutajale ja paranda seni,
+   kuni see talle meeldib. Alles siis kirjuta ajju skill `skillid/<lehe-nimi>/SKILL.md`: kõik,
+   mis kokku lepiti, ja kust info tuleb. Edaspidi tekib leht ainult skilli järgi. Kui skilli
+   pole, ei tea järgmine vestlus, teine AI ega hommikune automaatika, kuidas lehte uuendada.
 2. **Info võetakse iga kord allikatest.** Kalender, postkast, pank, kõnede transkriptid, aju
    failid, tabelid: skill ütleb, millistest allikatest, ja need loetakse igal uuendusel uuesti.
    Ära kirjuta andmeid lehte käsitsi ega mälu järgi.
@@ -41,12 +41,30 @@ Vaata enne aju läbi ja ära küsi seda, mis seal juba on.
   kaust kasutaja Drive'is (või mujal). Kui sellist kohta pole, paku Drive'i kausta ja küsi luba.
 - **Kui tihti uuendada?** Käsitsi vestluses („uuenda dashboardi”) või ka automaatselt iga päev.
 
-### 2. Kirjuta lehe skill ajju
+### 2. Tee leht
 
-Fail `skillid/<lehe-nimi>/SKILL.md`. Selles on:
+- Leht on üks HTML-fail. **Andmed on lehe sees** ühes plokis
+  `<script type="application/json" id="andmed">[ … ]</script>` ja leht joonistab end sellest.
+  Lehe kood ise andmeid ei hoia ega salvesta kuhugi.
+- Andmed võta allikatest, mitte mälu järgi. Kui midagi puudub, jäta tühjaks ja ütle, kust see
+  tulema peaks.
+- Kui lehte näevad teised, ära näita neile seda, mida nad nägema ei pea. Näiteks ainult eesnimed
+  vaikimisi ja nupp täisnimede jaoks.
+- Avalda leht ja näita seda kasutajale.
+
+### 3. Paranda, kuni meeldib
+
+Küsi, mida juurde või ära. Tee muudatused ja **avalda samale aadressile**, mitte uue lingina.
+Korda, kuni kasutaja ütleb, et leht on korras. Alles siis järgmine samm.
+
+### 4. Kirjuta lehe skill ajju
+
+Kui leht on korras, kirjuta skilli kõik, mis kokku lepiti. Fail `skillid/<lehe-nimi>/SKILL.md`. Selles on:
 
 - **description:** millal skilli kasutada (laused, mida kasutaja ütleb: „uuenda …”, „kes on …”).
-- **Kus mis on:** lehe aadress, andmete koht (kaust ja failinimi), lehe mall.
+- **Kus mis on:** lehe aadress (iga avaldamine läheb samale aadressile), andmete koht (kaust
+  ja failinimi), lehe mall.
+- **Mis lehel on:** sektsioonid, järjekord, kujundus, mida teistele ei näidata.
 - **Allikad ja nende tähendus.** Iga allika kohta: kust täpselt lugeda ja mida see tähendab.
   Näiteks: „pangas laekumine, mille selgituses on arve number → arve on makstud”; „kõne
   pealkirjaga Start → inimene alustas sel päeval”. Kirjuta ka, mida allikas **ei** tõesta.
@@ -57,24 +75,15 @@ Fail `skillid/<lehe-nimi>/SKILL.md`. Selles on:
 - **Piirid:** mida ei tohi teha (näiteks e-kirju saata, pangas midagi muuta, faile kustutada).
 
 Lisa skill aju `AGENTS.md` skillide tabelisse (üks rida: nimi ja millal kasutada), et iga AI selle leiaks.
-Näita skill kasutajale enne, kui lehe teed.
+Salvesta ajju ka lehe **mall** (sama fail tühja andmeplokiga `[]`), näiteks `lehed/<lehe-nimi>.html`.
+Valmis lehte, kus on päris andmed, **ajju ei panda**, kui seal on isikuandmeid.
 
-### 3. Tee leht
+Näita skill kasutajale. Nüüd piisab lausest „uuenda dashboardi”.
 
-- Leht on üks HTML-fail. **Andmed on lehe sees** ühes plokis
-  `<script type="application/json" id="andmed">[ … ]</script>` ja leht joonistab end sellest.
-  Lehe kood ise andmeid ei hoia ega salvesta kuhugi.
-- **Mall** (sama fail tühja andmeplokiga `[]`) on ajus, näiteks `lehed/<lehe-nimi>.html`.
-  Valmis lehte, kus on päris andmed, **ajju ei panda**, kui seal on isikuandmeid.
-- Avalda leht ja **kasuta alati sama aadressi**. Kui uuendad, avalda samale aadressile, mitte uue
-  lingina. Kirjuta aadress lehe skilli.
-- Kui lehte näevad teised, ära näita neile seda, mida nad nägema ei pea. Näiteks ainult eesnimed
-  vaikimisi ja nupp täisnimede jaoks.
+### 5. Kontrolli
 
-### 4. Kontrolli
-
-Ava valmis leht ja vaata, kas kõik read on olemas ja arvud klapivad allikatega. Ütle kasutajale,
-mida kontrollisid ja mida ei saanud kontrollida.
+Proovi skilli: uuenda leht ainult skilli järgi. Ava leht ja vaata, kas kõik read on olemas ja
+arvud klapivad allikatega. Ütle kasutajale, mida kontrollisid ja mida ei saanud kontrollida.
 
 ## Andmete hoidmine dokumendihoidlas
 
@@ -96,7 +105,7 @@ tekstis, et muudatus tuleks teha ainult ühes kohas. Ütle kasutajale, millised 
 
 ## Ära tee
 
-- Ära tee lehte enne, kui skill on ajus.
+- Ära kirjuta skilli enne, kui kasutaja on lehega rahul. Pärast seda ära uuenda lehte skillist mööda.
 - Ära kasuta artifacti andmebaasi ega muud Claude'i serveri salvestust.
 - Ära mõtle andmeid välja. Kui allikas ei ütle selgelt, jäta lahter tühjaks.
 - Ära avalda iga uuendust uue lingina.
