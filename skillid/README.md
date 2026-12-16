@@ -6,6 +6,8 @@ Iga skill on siin oma kaustas:
 
 ```
 skillid/
+  dashboardi-loomine/
+    SKILL.md
   riskihindamine/
     SKILL.md
 ```

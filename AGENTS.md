@@ -73,6 +73,7 @@ Skill on juhend ühe korduva töö jaoks: millal see käivitub, mida teha, mis k
 | Skill | Millal kasutada |
 |---|---|
 | [`riskihindamine`](skillid/riskihindamine/SKILL.md) | Kui ma ütlen „tee riskihindamine", „hinda riske", „kas seda tööriista tohib kliendiandmetega kasutada", või kui ma võtan kasutusele uue tööriista, konnektori või agendi |
+| [`dashboardi-loomine`](skillid/dashboardi-loomine/SKILL.md) | Kui ma ütlen „tee dashboard”, „tee leht, mis näitab …”, „uuenda dashboardi”, või kui sa hakkad tegema lehte või artifacti, kus on päris andmed. Kõigepealt skill ajju, info allikatest, andmebaasi Claude'i serverisse ei tee — meelespeetav info minu Drive'i |
 
 **Kui me teeme uue skilli**, pane see kausta `skillid/<nimi>/SKILL.md` ja lisa siia tabelisse üks rida. Vt [`skillid/README.md`](skillid/README.md).
 
